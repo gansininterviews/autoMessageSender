@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info:
+  title: Auto Message Sender API
+  description: API for automatic message sending system
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081/api
+paths:
+  /start:
+    post:
+      summary: Start automatic message sending
+      description: Starts the scheduler to send unsent messages every 2 minutes.
+      responses:
+        '200':
+          description: Scheduler started successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "scheduler started"
+  /stop:
+    post:
+      summary: Stop automatic message sending
+      description: Stops the scheduler from sending messages.
+      responses:
+        '200':
+          description: Scheduler stopped successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "scheduler stopped"
+  /sent-messages:
+    get:
+      summary: Retrieve sent messages
+      description: Returns a list of messages that have already been sent.
+      responses:
+        '200':
+          description: List of sent messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sent_messages:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique message ID
+                          example: "123e4567-e89b-12d3-a456-426614174000"
+                        to:
+                          type: string
+                          description: Recipient phone number
+                          example: "+905551111111"
+                        content:
+                          type: string
+                          description: Message content
+                          example: "Insider - Project"
+                        sent:
+                          type: boolean
+                          description: Whether the message has been sent
+                          example: true
+                        message_id:
+                          type: string
+                          description: Message ID returned from webhook
+                          example: "67f2f8a8-ea58-4ed0-a6f9-ff217df4d849"
+                        sent_at:
+                          type: string
+                          format: date-time
+                          description: Time message was sent
+                          example: "2025-11-16T12:34:56Z"
+components:
+  schemas:
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        to:
+          type: string
+          example: "+905551111111"
+        content:
+          type: string
+          example: "Insider - Project"
+        sent:
+          type: boolean
+          example: true
+        message_id:
+          type: string
+          example: "67f2f8a8-ea58-4ed0-a6f9-ff217df4d849"
+        sent_at:
+          type: string
+          format: date-time
+          example: "2025-11-16T12:34:56Z"
